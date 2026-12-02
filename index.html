@@ -214,39 +214,41 @@ function addWall(x1,z1,x2,z2,openings){
   seg(cur,L1,0,H);
 }
 const E=0.15;
-addWall(-E,-0.90,0,6.10);                                          // externa esquerda
+addWall(-E,-0.90,0,6.30);                                          // externa esquerda
 addWall(0,-0.15,2.40,0,[{a:0.55,b:1.95,y0:0,y1:2.20,kind:'slide'}]); // sala | varanda
-addWall(0,-0.90,0.24,-0.15);                                        // shaft da varanda
-addWall(2.40,-0.90,2.52,3.87);                                      // sala | dormitório
-addWall(2.52,0.73,4.92+E,0.85,[{a:2.95,b:3.95,y0:1.00,y1:2.20,kind:'window'}]); // externa do quarto
-addWall(4.92,0.85,4.92+E,6.10);                                     // externa direita
-addWall(0,5.95,4.92,5.95+E,[{a:1.05,b:1.87,y0:0,y1:2.10,kind:'door'}]); // externa inferior
-addWall(2.52,3.75,4.92,3.87,[{a:2.70,b:3.42,y0:0,y1:2.10,kind:'door'}]); // dormitório | circulação
-addWall(3.55,3.87,3.67,5.95,[{a:3.97,b:4.67,y0:0,y1:2.10,kind:'door'}]); // banho | serviço
-addWall(1.92,5.05,2.04,5.95);                                       // cozinha | serviço
+addWall(0,-0.90,0.04,-0.15);                                        // arremate da varanda
+addWall(2.40,-0.90,2.52,4.05);                                      // sala | dormitório (4,05 m)
+addWall(2.52,0.73,4.92+E,0.85,[{a:3.15,b:4.30,y0:1.00,y1:2.20,kind:'window'}]); // externa do quarto
+addWall(4.92,0.85,4.92+E,6.30);                                     // externa direita
+addWall(0,6.15,4.92,6.15+E,[{a:1.15,b:1.97,y0:0,y1:2.10,kind:'door'}]); // externa inferior
+addWall(2.52,3.85,4.92,3.97,[{a:2.70,b:3.42,y0:0,y1:2.10,kind:'door'}]); // dormitório | circulação
+addWall(3.55,3.97,4.92,4.05);                                       // dormitório | banho
+addWall(3.55,4.05,3.67,6.15,[{a:4.15,b:4.85,y0:0,y1:2.10,kind:'door'}]); // banho | serviço
+addWall(1.92,4.80,2.04,6.15);                                       // cozinha | serviço
 
 const FLOORS = [
-  {x1:0,z1:0,x2:2.40,z2:5.05,dry:true},
-  {x1:0,z1:5.05,x2:1.92,z2:5.95,dry:true},
-  {x1:2.40,z1:3.87,x2:3.55,z2:5.05,dry:true},
-  {x1:2.52,z1:0.85,x2:4.92,z2:3.75,dry:true},
-  {x1:2.70,z1:3.75,x2:3.42,z2:3.87,dry:true},
+  {x1:0,z1:0,x2:2.40,z2:4.80,dry:true},
+  {x1:0,z1:4.80,x2:2.38,z2:6.15,dry:true},
+  {x1:2.52,z1:3.97,x2:3.55,z2:4.80,dry:true},
+  {x1:2.40,z1:4.05,x2:2.52,z2:4.80,dry:true},
+  {x1:2.52,z1:0.85,x2:4.92,z2:3.85,dry:true},
+  {x1:2.70,z1:3.85,x2:3.42,z2:3.97,dry:true},
   {x1:0.55,z1:-0.15,x2:1.95,z2:0,dry:true},
-  {x1:1.05,z1:5.95,x2:1.87,z2:6.10,dry:true},
-  {x1:3.67,z1:3.87,x2:4.92,z2:5.95,dry:false},
-  {x1:3.55,z1:3.97,x2:3.67,z2:4.67,dry:false},
-  {x1:2.04,z1:5.05,x2:3.55,z2:5.95,dry:false},
-  {x1:0.24,z1:-0.86,x2:2.40,z2:-0.15,dry:false}
+  {x1:1.15,z1:6.15,x2:1.97,z2:6.30,dry:true},
+  {x1:3.67,z1:4.05,x2:4.92,z2:6.15,dry:false},
+  {x1:3.55,z1:4.15,x2:3.67,z2:4.85,dry:false},
+  {x1:2.38,z1:4.80,x2:3.55,z2:6.15,dry:false},
+  {x1:0.04,z1:-0.86,x2:2.40,z2:-0.15,dry:false}
 ];
 const ROOMS = [
-  {name:'Sala',          x:1.20, z:1.75, dim:'2,40 × 5,95 m com a cozinha', r:[0,0,2.40,3.0]},
-  {name:'Cozinha',       x:1.20, z:4.30, dim:'',                            r:[0,3.0,3.55,5.95]},
-  {name:'Dormitório',    x:3.40, z:1.15, dim:'2,40 × 2,90 m',               r:[2.52,0.85,4.92,3.75]},
-  {name:'Banho',         x:4.05, z:4.45, dim:'1,25 × 2,10 m',               r:[3.67,3.87,4.92,5.95]},
-  {name:'A. serviço',    x:2.80, z:5.22, dim:'≈ 1,50 × 0,90 m',             r:[2.04,5.05,3.55,5.95]},
-  {name:'Varanda',       x:1.10, z:-0.50, dim:'2,16 × 0,71 m',              r:[0.24,-0.9,2.40,-0.15]}
+  {name:'Sala',          x:1.20, z:1.75, dim:'2,40 × 6,15 m com a cozinha', r:[0,0,2.40,3.0]},
+  {name:'Cozinha',       x:1.20, z:4.40, dim:'',                            r:[0,3.0,3.55,6.15]},
+  {name:'Dormitório',    x:3.40, z:1.15, dim:'2,40 × 3,00 m',               r:[2.52,0.85,4.92,3.85]},
+  {name:'Banho',         x:4.05, z:4.65, dim:'1,25 × 2,10 m',               r:[3.67,4.05,4.92,6.15]},
+  {name:'A. serviço',    x:3.00, z:5.05, dim:'≈ 1,07 × 1,35 m',             r:[2.38,4.80,3.55,6.15]},
+  {name:'Varanda',       x:1.10, z:-0.50, dim:'2,36 × 0,71 m',              r:[0.04,-0.9,2.40,-0.15]}
 ];
-const CENTER = {x:2.46, z:2.6};
+const CENTER = {x:2.46, z:2.7};
 
 /* =========================================================
    2. Catálogo (dimensões em metros: largura, profundidade, altura)
@@ -344,6 +346,9 @@ const CATALOG = [
   {cat:'Quarto', kind:'cornerwardrobe', name:'Armário de canto com porta diagonal', w:0.95,d:0.89,h:2.40,color:'#C9A27A',prof:0.55},
   {cat:'Quarto', kind:'pcsetup', name:'Setup de PC com dois monitores', w:1.40,d:0.40,h:0.60,elev:0.75,color:'#1B1C1E'},
   {cat:'Quarto', kind:'phoneniche', name:'Nicho para celular com tomada', w:0.16,d:0.08,h:0.20,elev:1.03,color:'#C4874D'},
+  {cat:'Decoração', kind:'cobogo', name:'Parede de cobogó', w:1.20,d:0.10,h:2.50,color:'#ECE7DE'},
+  {cat:'Decoração', kind:'cobogo', name:'Parede de bloco vazado quadrado', w:1.20,d:0.14,h:2.50,color:'#BDBCB6',estilo:'quadrado',peca:0.30},
+  {cat:'Cozinha', kind:'broomcab', name:'Armário de vassouras', w:0.32,d:0.40,h:2.10,color:'#B07D4F'},
   {cat:'Sob medida', kind:'box', name:'Caixa sob medida', w:0.60,d:0.60,h:0.90,color:'#C9B79C'}
 ];
 
@@ -352,82 +357,81 @@ const PLAN_LAYOUT = [
   {"color":"#3D4A2B","d":0.88,"elev":0,"h":0.65,"kind":"sofastack","name":"Sofá bouclé em camadas","rot":90,"w":1.88,"x":0.46,"z":0.98},
   {"color":"#D6C6A0","d":1.6,"elev":0,"h":0.01,"kind":"rug","name":"Tapete de algodão cru","rot":0,"w":1.3,"weave":true,"x":1.52,"z":0.86},
   {"color":"#141414","d":0.06,"elev":0.95,"h":0.65,"kind":"tv","name":"TV 50\"","rot":-90,"w":1.12,"x":2.365,"z":1},
-  {"color":"#BFC3C6","d":0.717,"elev":0,"h":1.705,"kind":"fridge","name":"Geladeira Consul inox","rot":90,"w":0.622,"x":0.41,"z":5.62},
-  {"color":"#B07D4F","color2":"#2F4D6B","d":0.55,"elev":0,"fixed":true,"h":0.9,"kind":"sink","lavaloucas":true,"name":"Bancada com pia e lava-louças","rot":90,"w":1.2,"x":0.285,"z":4.67},
-  {"color":"#7D7F82","d":0.64,"elev":0,"h":0.85,"kind":"washer","name":"Lava e seca","rot":180,"w":0.6,"x":2.78,"z":5.63},
-  {"color":"#F7F7F5","d":0.64,"elev":0,"fixed":true,"h":0.78,"kind":"toilet","name":"Vaso sanitário","rot":-90,"w":0.37,"x":4.6,"z":4.88},
-  {"color":"#A9B2B8","d":0.75,"elev":0,"fixed":true,"h":1.95,"kind":"shower","name":"Box","rot":180,"w":1.25,"x":4.295,"z":5.575},
-  {"amassado":true,"color":"#2A3B5C","d":1.88,"elev":0,"h":1,"kind":"bed","name":"Cama casal","rot":-90,"w":1.38,"x":3.98,"z":2.43},
-  {"color":"#1C2F44","color2":"#22374D","correr":true,"d":0.5,"elev":0,"fixed":true,"h":0.9,"kind":"peninsula","name":"Península com bar","rot":0,"w":1.4,"x":0.702,"z":2.95},
-  {"color":"#B07D4F","color2":"#2F4D6B","d":0.6,"elev":0,"fixed":true,"h":0.9,"inducao":true,"kind":"cookmodule","name":"Cooktop de indução com forno de embutir","rot":90,"w":0.6,"x":0.302,"z":3.5},
-  {"color":"#B07D4F","color2":"#2F4D6B","d":0.6,"elev":0,"h":0.9,"kind":"cabinet","name":"Gabinete de apoio","rot":90,"w":0.27,"x":0.31,"z":3.935},
-  {"color":"#BFC3C6","d":0.45,"elev":1.55,"fixed":true,"h":0.45,"kind":"hood","name":"Depurador de parede","rot":90,"w":0.6,"x":0.225,"z":3.5},
-  {"color":"#F4F2EE","d":0.01,"elev":0.9,"h":0.6,"kind":"tilepanel","name":"Revestimento da parede","rot":90,"w":2.16,"x":0.005,"z":4.23},
-  {"color":"#B07D4F","d":0.4,"elev":1.45,"estilo":"cozinha","fixed":true,"h":0.035,"kind":"wallshelf","name":"Prateleira do micro-ondas","rot":90,"vazio":[0,0.56],"w":1.2,"x":0.21,"z":4.67},
-  {"color":"#B07D4F","d":0.25,"elev":1.85,"estilo":"cozinha","fixed":true,"h":0.035,"kind":"wallshelf","name":"Prateleira de madeira","rot":90,"w":1.2,"x":0.135,"z":4.67},
-  {"color":"#B07D4F","d":0.4,"elev":1.95,"fixed":true,"h":0.45,"kind":"hangrack","name":"Estrutura suspensa de madeira","rot":0,"w":1.3,"x":0.702,"z":2.95},
-  {"color":"#C9A35A","d":0.2,"elev":1.55,"fixed":true,"h":0.26,"kind":"pendant","name":"Pendente aramado","rot":0,"w":0.2,"x":0.302,"z":2.95},
-  {"color":"#C9A35A","d":0.2,"elev":1.55,"fixed":true,"h":0.26,"kind":"pendant","name":"Pendente aramado","rot":0,"w":0.2,"x":0.702,"z":2.95},
-  {"color":"#C9A35A","d":0.2,"elev":1.55,"fixed":true,"h":0.26,"kind":"pendant","name":"Pendente aramado","rot":0,"w":0.2,"x":1.102,"z":2.95},
-  {"color":"#4A2D1C","couro":true,"d":0.35,"elev":0,"h":0.95,"kind":"barstool","name":"Banqueta de couro","rot":0,"w":0.44,"x":0.34,"z":2.47},
-  {"color":"#4A2D1C","couro":true,"d":0.35,"elev":0,"h":0.95,"kind":"barstool","name":"Banqueta de couro","rot":0,"w":0.44,"x":1.03,"z":2.5},
+  {"color":"#BFC3C6","d":0.717,"elev":0,"h":1.705,"kind":"fridge","name":"Geladeira Consul inox","rot":90,"w":0.622,"x":0.41,"z":5.82},
+  {"color":"#B07D4F","color2":"#2F4D6B","d":0.55,"elev":0,"fixed":true,"h":0.9,"kind":"sink","lavaloucas":true,"name":"Bancada com pia e lava-louças","rot":90,"w":1.2,"x":0.285,"z":4.899},
+  {"color":"#7D7F82","d":0.64,"elev":0,"h":0.85,"kind":"washer","name":"Lava e seca","rot":180,"w":0.6,"x":3.23,"z":5.83},
+  {"color":"#F7F7F5","d":0.64,"elev":0,"fixed":true,"h":0.78,"kind":"toilet","name":"Vaso sanitário","rot":-90,"w":0.37,"x":4.6,"z":5.07},
+  {"color":"#C9A35A","d":0.75,"elev":0,"fixed":true,"h":1.95,"kind":"shower","name":"Box","rot":180,"w":1.25,"x":4.295,"z":5.775},
+  {"amassado":true,"color":"#2A3B5C","d":1.88,"elev":0,"h":1,"kind":"bed","name":"Cama casal","rot":-90,"w":1.38,"x":3.98,"z":2.51},
+  {"color":"#1C2F44","color2":"#22374D","correr":true,"d":0.5,"elev":0,"fixed":true,"h":0.9,"kind":"peninsula","name":"Península com bar e armário de vassouras","rot":0,"vassouras":true,"w":1.4,"x":0.702,"z":3.179},
+  {"color":"#B07D4F","color2":"#2F4D6B","d":0.6,"elev":0,"fixed":true,"h":0.9,"inducao":true,"kind":"cookmodule","name":"Cooktop de indução com forno de embutir","rot":90,"w":0.6,"x":0.302,"z":3.729},
+  {"color":"#B07D4F","color2":"#2F4D6B","d":0.6,"elev":0,"h":0.9,"kind":"cabinet","name":"Gabinete de apoio","rot":90,"w":0.27,"x":0.31,"z":4.164},
+  {"color":"#BFC3C6","d":0.45,"elev":1.55,"fixed":true,"h":0.45,"kind":"hood","name":"Depurador de parede","rot":90,"w":0.6,"x":0.225,"z":3.729},
+  {"color":"#F4F2EE","d":0.01,"elev":0.9,"h":0.6,"kind":"tilepanel","name":"Revestimento da parede","rot":90,"w":2.08,"x":0.005,"z":4.469},
+  {"color":"#B07D4F","d":0.4,"elev":1.95,"fixed":true,"h":0.45,"kind":"hangrack","name":"Estrutura suspensa de madeira","rot":0,"w":1.3,"x":0.702,"z":3.179},
+  {"color":"#C9A35A","d":0.2,"elev":1.55,"fixed":true,"h":0.26,"kind":"pendant","name":"Pendente aramado","rot":0,"w":0.2,"x":0.302,"z":3.179},
+  {"color":"#C9A35A","d":0.2,"elev":1.55,"fixed":true,"h":0.26,"kind":"pendant","name":"Pendente aramado","rot":0,"w":0.2,"x":0.702,"z":3.179},
+  {"color":"#C9A35A","d":0.2,"elev":1.55,"fixed":true,"h":0.26,"kind":"pendant","name":"Pendente aramado","rot":0,"w":0.2,"x":1.102,"z":3.179},
+  {"color":"#4A2D1C","couro":true,"d":0.35,"elev":0,"h":0.95,"kind":"barstool","name":"Banqueta de couro","rot":0,"w":0.44,"x":0.34,"z":2.699},
+  {"color":"#4A2D1C","couro":true,"d":0.35,"elev":0,"h":0.95,"kind":"barstool","name":"Banqueta de couro","rot":0,"w":0.44,"x":1.03,"z":2.729},
   {"art":1,"color":"#7E8F9C","d":0.03,"elev":0.9,"frame":"#C9A55A","gold":true,"h":0.52,"kind":"picture","mat":true,"name":"Quadro preto e branco","rot":90,"w":0.4,"x":0.035,"z":1.4},
   {"art":12,"color":"#7E8F9C","d":0.03,"elev":1.62,"frame":"#C9A55A","gold":true,"h":0.26,"kind":"picture","mat":true,"name":"Quadro pequeno","rot":90,"w":0.2,"x":0.035,"z":1.38},
   {"art":6,"color":"#7E8F9C","d":0.03,"elev":1.55,"frame":"#C9A55A","gold":true,"h":0.3,"kind":"picture","name":"Quadro dourado pequeno","rot":90,"w":0.26,"x":0.035,"z":1.86},
   {"art":15,"color":"#7E8F9C","d":0.03,"elev":1.02,"frame":"#6B4A2E","h":0.4,"kind":"picture","mat":true,"name":"Quadro de madeira","rot":90,"w":0.3,"x":0.035,"z":1.98},
-  {"color":"#C4874D","d":0.4,"decor":false,"elev":0,"h":0.75,"kind":"workdesk","name":"Escrivaninha de ponta a ponta (parede da janela)","rot":0,"w":2.4,"x":3.72,"z":1.05},
-  {"color":"#1C1C1E","couro":true,"d":0.58,"elev":0,"h":0.95,"kind":"officechair","name":"Cadeira de escritório preta","rot":180,"w":0.58,"x":3.55,"z":1.43},
-  {"color":"#F5F5F3","d":0.2,"elev":2.205,"h":0.29,"kind":"ac","name":"Ar-condicionado split","rot":0,"w":0.85,"x":3.45,"z":0.95},
-  {"color":"#8A5A33","d":0.1,"elev":0,"h":2.5,"kind":"glasspartition","name":"Divisória de madeira e vidro canelado","rot":90,"w":0.9,"x":1.98,"z":5.5},
-  {"color":"#C8A27A","d":0.58,"elev":0,"h":2.4,"kind":"wardrobe","name":"Armário coluna","rot":180,"w":0.45,"x":3.325,"z":5.66},
-  {"color":"#C8A27A","color2":"#C8A27A","cubaLado":1,"d":0.7,"elev":0,"fixed":true,"h":0.9,"kind":"laundry","name":"Lavanderia oculta com tanque invisível","oculta":true,"rot":180,"w":1.06,"x":2.57,"z":5.6},
+  {"color":"#C4874D","d":0.4,"decor":false,"elev":0,"h":0.75,"kind":"workdesk","name":"Escrivaninha (parede da janela)","rot":0,"w":1.2,"x":3.12,"z":1.05},
+  {"color":"#1C1C1E","couro":true,"d":0.58,"elev":0,"h":0.95,"kind":"officechair","name":"Cadeira de escritório preta","rot":180,"w":0.58,"x":2.92,"z":1.43},
+  {"color":"#F5F5F3","d":0.2,"elev":2.205,"h":0.29,"kind":"ac","name":"Ar-condicionado split","rot":0,"w":0.85,"x":3.725,"z":0.95},
+  {"color":"#8A5A33","d":0.1,"elev":0,"h":2.5,"kind":"glasspartition","name":"Divisória de madeira e vidro canelado","removeWall":[1.92,4.8,2.04,6.15],"rot":90,"w":1.35,"x":2.43,"z":5.475},
+  {"color":"#C8A27A","color2":"#C8A27A","cubaLado":1,"d":0.7,"elev":0,"fixed":true,"h":0.9,"kind":"laundry","name":"Lavanderia oculta com tanque invisível","oculta":true,"rot":180,"w":1.06,"x":3.02,"z":5.8},
   {"color":"#1E1F21","d":0.06,"elev":2.32,"h":0.18,"kind":"tracklight","name":"Trilho com 4 spots","rot":90,"w":1.8,"x":1.4,"z":1.1},
-  {"color":"#F4F3F0","d":0.1,"elev":2.4,"h":0.1,"kind":"spot","name":"Spot da bancada","rot":0,"w":0.1,"x":0.6,"z":4.4},
-  {"color":"#F4F3F0","d":0.1,"elev":2.4,"h":0.1,"kind":"spot","name":"Spot da bancada","rot":0,"w":0.1,"x":0.6,"z":5},
+  {"color":"#F4F3F0","d":0.1,"elev":2.4,"h":0.1,"kind":"spot","name":"Spot da bancada","rot":0,"w":0.1,"x":0.6,"z":4.629},
+  {"color":"#F4F3F0","d":0.1,"elev":2.4,"h":0.1,"kind":"spot","name":"Spot da bancada","rot":0,"w":0.1,"x":0.6,"z":5.229},
   {"color":"#F4F3F0","d":0.3,"elev":2.44,"h":0.06,"kind":"plafon","name":"Plafon da circulação","rot":0,"w":0.3,"x":2.95,"z":4.45},
-  {"color":"#F4F3F0","d":0.3,"elev":2.44,"h":0.06,"kind":"plafon","name":"Plafon do banheiro","rot":0,"w":0.3,"x":4.3,"z":4.55},
-  {"color":"#F4F3F0","d":0.4,"elev":2.45,"h":0.05,"kind":"plafon","name":"Plafon da área de serviço","quadrado":true,"rot":0,"w":0.4,"x":2.75,"z":5.45},
-  {"color":"#F4F3F0","d":0.25,"elev":2.44,"h":0.06,"intensidade":0.6,"kind":"plafon","name":"Plafon da varanda","rot":0,"w":0.25,"x":1.3,"z":-0.5},
-  {"color":"#1F2022","d":0.4,"elev":0.9,"h":0.3,"kind":"counterdecor","name":"Cantinho do café","rot":0,"set":"cafe","w":0.7,"x":0.42,"z":2.96},
-  {"color":"#B07A47","d":0.3,"elev":0.9,"h":0.2,"kind":"counterdecor","name":"Fruteira com planta","rot":0,"set":"frutas","w":0.5,"x":1.08,"z":2.95},
-  {"color":"#B07A47","d":0.35,"elev":0.9,"h":0.42,"kind":"counterdecor","name":"Utensílios de preparo","rot":90,"set":"preparo","w":0.46,"x":0.19,"z":4.04},
-  {"color":"#2B2D2F","d":0.38,"elev":1.485,"h":0.29,"kind":"microwave","name":"Micro-ondas","rot":90,"w":0.5,"x":0.2,"z":4.4},
+  {"color":"#F4F3F0","d":0.3,"elev":2.44,"h":0.06,"kind":"plafon","name":"Plafon do banheiro","rot":0,"w":0.3,"x":4.3,"z":4.74},
+  {"color":"#F4F3F0","d":0.4,"elev":2.45,"h":0.05,"kind":"plafon","name":"Plafon da área de serviço","quadrado":true,"rot":0,"w":0.4,"x":2.75,"z":5.65},
+  {"color":"#F4F3F0","d":0.25,"elev":2.44,"h":0.06,"intensidade":0.6,"kind":"plafon","name":"Plafon da varanda","rot":0,"w":0.25,"x":1.22,"z":-0.5},
+  {"color":"#1F2022","d":0.4,"elev":0.9,"h":0.3,"kind":"counterdecor","name":"Cantinho do café","rot":0,"set":"cafe","w":0.7,"x":0.42,"z":3.189},
+  {"color":"#B07A47","d":0.3,"elev":0.9,"h":0.2,"kind":"counterdecor","name":"Fruteira com planta","rot":0,"set":"frutas","w":0.5,"x":1.08,"z":3.179},
+  {"color":"#B07A47","d":0.35,"elev":0.9,"h":0.42,"kind":"counterdecor","name":"Utensílios de preparo","rot":90,"set":"preparo","w":0.46,"x":0.19,"z":4.269},
+  {"color":"#2B2D2F","d":0.38,"elev":1.568,"h":0.29,"kind":"microwave","name":"Micro-ondas","rot":90,"w":0.5,"x":0.22,"z":4.315},
   {"color":"#1E1F21","d":0.03,"elev":0.2,"h":1.9,"kind":"bigmirror","name":"Espelho grande arredondado","rot":-90,"w":1,"x":2.385,"z":3},
-  {"color":"#C9D3D8","d":0.01,"elev":1.12,"h":0.95,"kind":"wallmirror","name":"Espelho da lavanderia","rot":180,"w":1.06,"x":2.57,"z":5.945},
-  {"color":"#EEE9DF","d":0.4,"elev":0.935,"h":0.3,"kind":"counterdecor","name":"Decoração do aparador","rot":180,"set":"aparador","w":0.55,"x":2.8,"z":5.68},
-  {"color":"#FBF7EE","d":0.5,"elev":1.95,"h":0.46,"kind":"lantern","name":"Luminária balão chinês","rot":0,"w":0.5,"x":3.98,"z":2.43},
+  {"color":"#C9D3D8","d":0.01,"elev":1.12,"h":0.95,"kind":"wallmirror","name":"Espelho da lavanderia","rot":180,"w":1.06,"x":3.02,"z":6.145},
+  {"color":"#EEE9DF","d":0.4,"elev":0.935,"h":0.3,"kind":"counterdecor","name":"Decoração do aparador","rot":180,"set":"aparador","w":0.55,"x":3.25,"z":5.88},
+  {"color":"#FBF7EE","d":0.5,"elev":1.95,"h":0.46,"kind":"lantern","name":"Luminária balão chinês","rot":0,"w":0.5,"x":3.98,"z":2.51},
   {"color":"#D8B27A","d":0.12,"elev":1,"h":1.02,"kind":"violao","name":"Violão","rot":90,"w":0.38,"x":0.1,"z":0.45},
   {"color":"#0E0F11","color2":"#F2F0EA","d":0.05,"elev":1.05,"h":0.98,"kind":"guitarra","name":"Guitarra elétrica preta","rot":90,"w":0.33,"x":0.075,"z":1},
-  {"color":"#FFFFFF","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Revestimento zellige (parede da pia)","rot":-90,"w":2.08,"x":4.916,"z":4.91},
-  {"color":"#FFFFFF","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Revestimento zellige (parede do fundo)","rot":180,"w":1.25,"x":4.295,"z":5.946},
-  {"color":"#FFFFFF","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Revestimento zellige (parede do quarto)","rot":0,"w":1.25,"x":4.295,"z":3.874},
-  {"color":"#FFFFFF","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Revestimento zellige (parede da porta)","rot":90,"w":1.28,"x":3.674,"z":5.31},
-  {"color":"#9C6A3E","color2":"#F1EEE8","d":0.46,"elev":0,"h":0.88,"kind":"vanity","name":"Gabinete suspenso com cuba de apoio","rot":-90,"w":0.6,"x":4.68,"z":4.22},
-  {"color":"#9C6A3E","d":0.12,"elev":1.22,"estilo":"banho","h":0.03,"kind":"wallshelf","name":"Prateleira de madeira do banheiro","rot":-90,"w":1.25,"x":4.852,"z":4.5},
-  {"color":"#C9D3D8","d":0.01,"elev":1.255,"h":0.78,"kind":"wallmirror","name":"Espelho do banheiro","rot":-90,"w":0.62,"x":4.905,"z":4.22},
-  {"color":"#FFF7EC","d":0.15,"elev":1.42,"h":0.15,"kind":"sconce","name":"Arandela globo","rot":-90,"w":0.15,"x":4.83,"z":4.72},
-  {"color":"#FFF7EC","d":0.15,"elev":1.72,"h":0.15,"kind":"sconce","name":"Arandela globo","rot":-90,"w":0.15,"x":4.83,"z":4.72},
-  {"color":"#D9DDE0","d":0.08,"elev":0.3,"h":0.3,"kind":"ducha","name":"Ducha higiênica","rot":-90,"w":0.1,"x":4.87,"z":4.6},
-  {"color":"#9DB0A0","d":0.006,"elev":0,"h":2.5,"kind":"paintpanel","name":"Pintura verde-sálvia (lateral esquerda)","rot":90,"w":0.71,"x":0.243,"z":-0.505},
+  {"color":"#B5713E","color2":"#EFEBE3","cubaRet":true,"d":0.46,"elev":0,"h":0.88,"kind":"vanity","latao":true,"name":"Gabinete ripado com cuba retangular","ripado":true,"rot":-90,"w":0.6,"x":4.68,"z":4.41},
+  {"color":"#FFF7EC","d":0.15,"elev":1.62,"h":0.15,"kind":"sconce","name":"Arandela globo","rot":-90,"w":0.15,"x":4.83,"z":4.8},
+  {"color":"#D9DDE0","d":0.08,"elev":0.3,"h":0.3,"kind":"ducha","name":"Ducha higiênica","rot":-90,"w":0.1,"x":4.87,"z":4.79},
+  {"color":"#9DB0A0","d":0.006,"elev":0,"h":2.5,"kind":"paintpanel","name":"Pintura verde-sálvia (lateral esquerda)","rot":90,"w":0.71,"x":0.043,"z":-0.505},
   {"color":"#9DB0A0","d":0.006,"elev":0,"h":2.5,"kind":"paintpanel","name":"Pintura verde-sálvia (lateral direita)","rot":-90,"w":0.71,"x":2.397,"z":-0.505},
-  {"color":"#F1ECE2","color2":"#C9A272","d":0.8,"elev":0,"h":0.75,"kind":"palletsofa","name":"Sofá de pallet com futon","rot":90,"w":0.65,"x":0.645,"z":-0.505},
+  {"color":"#F1ECE2","color2":"#C9A272","d":0.8,"elev":0,"h":0.75,"kind":"palletsofa","name":"Sofá de pallet com futon","rot":90,"w":0.65,"x":0.445,"z":-0.505},
   {"color":"#9C6B3F","d":0.36,"elev":0,"h":0.72,"kind":"stoolind","name":"Banqueta industrial","rot":0,"w":0.36,"x":1.95,"z":-0.55},
   {"brackets":true,"color":"#B98A58","d":0.18,"elev":1.72,"estilo":"vazio","h":0.025,"kind":"wallshelf","name":"Suporte da planta pendente","rot":-90,"w":0.26,"x":2.31,"z":-0.3},
-  {"color":"#B9785A","d":0.2,"elev":1.745,"h":1,"kind":"trailplant","name":"Jiboia pendente da varanda","rot":-90,"w":0.2,"x":2.31,"z":-0.3},
+  {"color":"#B9785A","d":0.2,"elev":1.745,"h":1,"kind":"trailplant","name":"Jiboia pendente da varanda","rot":-90,"w":0.2,"x":2.29,"z":-0.3},
   {"color":"#B08455","d":0.4,"elev":0,"h":0.6,"kind":"sideboard","name":"Rack fechado com pés palito","rot":-90,"w":1.6,"x":2.2,"z":1},
   {"color":"#1A1B1D","color2":"#D9663A","d":0.3,"elev":0.6,"h":0.3,"kind":"counterdecor","name":"Decoração do rack","rot":-90,"set":"rack","w":1.5,"x":2.22,"z":1},
   {"art":20,"color":"#E8A05C","d":0.03,"elev":1.2,"frame":"#6B4A2E","h":0.52,"kind":"picture","mat":true,"name":"Quadro da parede da TV","rot":-90,"w":0.38,"x":2.385,"z":0.22},
   {"color":"#C9A36A","d":0.55,"elev":0,"folhaGrande":true,"h":1.4,"kind":"plant","name":"Ave-do-paraíso em cesto","rot":0,"w":0.55,"x":2.1,"z":2.12},
-  {"color":"#C4874D","d":0.01,"elev":1,"h":0.75,"kind":"nichepanel","name":"Painel com LED da cabeceira","rot":-90,"w":1.38,"x":4.915,"z":2.43},
-  {"color":"#C4874D","d":0.35,"elev":1.75,"h":0.65,"kind":"glasswardrobe","name":"Aéreo sobre a cabeceira (vidro fumê)","rot":-90,"w":1.38,"x":4.745,"z":2.43},
-  {"color":"#C4874D","d":0.6,"elev":0,"h":2.4,"kind":"glasswardrobe","name":"Armário de uma porta ao lado da cama","rot":-90,"w":0.44,"x":4.62,"z":1.52},
-  {"color":"#C4874D","d":0.6,"elev":0,"h":2.4,"kind":"glasswardrobe","name":"Armário ao lado da cama (lado da porta)","rot":-90,"w":0.63,"x":4.62,"z":3.435},
-  {"color":"#D6C6A0","d":0.7,"elev":0,"h":0.008,"kind":"rug","name":"Tapete de algodão cru do quarto","rot":0,"w":1.4,"weave":true,"x":3.55,"z":1.5},
-  {"color":"#141414","d":0.05,"elev":1.15,"h":0.56,"kind":"tv","name":"TV 43\" do quarto","rot":90,"w":0.97,"x":2.545,"z":2.43},
-  {"color":"#C4874D","d":0.3,"elev":0.78,"h":1.62,"kind":"shelf","name":"Nichos sobre a ponta da escrivaninha","rot":-90,"w":0.45,"x":4.77,"z":1.075},
-  {"color":"#1B1C1E","d":0.4,"elev":0.75,"h":0.6,"kind":"pcsetup","name":"Setup de PC com dois monitores","rot":0,"w":1.4,"x":3.55,"z":1.05},
-  {"color":"#C4874D","d":0.08,"elev":1.03,"h":0.2,"kind":"phoneniche","name":"Nicho para celular com tomada","rot":-90,"w":0.16,"x":4.87,"z":1.86},
-  {"color":"#C4874D","d":0.08,"elev":1.03,"h":0.2,"kind":"phoneniche","name":"Nicho para celular com tomada","rot":-90,"w":0.16,"x":4.87,"z":3}
+  {"color":"#C4874D","d":0.01,"elev":1,"h":0.75,"kind":"nichepanel","name":"Painel com LED da cabeceira","rot":-90,"w":1.38,"x":4.915,"z":2.51},
+  {"color":"#C4874D","d":0.35,"elev":1.75,"h":0.65,"kind":"glasswardrobe","name":"Aéreo sobre a cabeceira (vidro fumê)","rot":-90,"w":1.38,"x":4.745,"z":2.51},
+  {"color":"#C4874D","d":0.6,"elev":0,"h":2.4,"kind":"glasswardrobe","name":"Armário de duas portas ao lado da cama","rot":-90,"w":0.97,"x":4.62,"z":1.335},
+  {"color":"#C4874D","d":0.6,"elev":0,"h":2.4,"kind":"glasswardrobe","name":"Armário ao lado da cama (lado da porta)","rot":-90,"w":0.65,"x":4.62,"z":3.525},
+  {"color":"#D6C6A0","d":0.7,"elev":0,"h":0.008,"kind":"rug","name":"Tapete de algodão cru do quarto","rot":0,"w":1.4,"weave":true,"x":3.2,"z":1.5},
+  {"color":"#141414","d":0.05,"elev":1.15,"h":0.56,"kind":"tv","name":"TV 43\" do quarto","rot":90,"w":0.97,"x":2.545,"z":2.51},
+  {"color":"#1B1C1E","d":0.4,"elev":0.75,"h":0.6,"kind":"pcsetup","monitores":1,"name":"Setup de PC com um monitor","rot":0,"w":0.76,"x":2.92,"z":1.05},
+  {"color":"#C4874D","d":0.08,"elev":1.03,"h":0.2,"kind":"phoneniche","name":"Nicho para celular com tomada","rot":-90,"w":0.16,"x":4.87,"z":1.94},
+  {"color":"#C4874D","d":0.08,"elev":1.03,"h":0.2,"kind":"phoneniche","name":"Nicho para celular com tomada","rot":-90,"w":0.16,"x":4.87,"z":3.08},
+  {"color":"#1C2F44","d":0.4,"elev":1.55,"h":0.7,"kind":"wallcab","name":"Aéreo da cozinha com nicho do micro-ondas","nicho":true,"rot":90,"w":0.57,"x":0.21,"z":4.315},
+  {"color":"#1C2F44","d":0.35,"elev":1.55,"h":0.7,"kind":"wallcab","name":"Aéreo da cozinha","rot":90,"w":0.9,"x":0.185,"z":5.055},
+  {"color":"#FFFFFF","d":2.1,"elev":0,"h":0.004,"hex":true,"kind":"tilefloor","name":"Piso hexagonal branco do banheiro","rot":0,"w":1.25,"x":4.295,"z":5.1},
+  {"color":"#3A5C3C","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo verde do box (parede da pia)","quadrado":true,"rot":-90,"w":0.75,"x":4.916,"z":5.775},
+  {"color":"#3A5C3C","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo verde do box (parede do fundo)","quadrado":true,"rot":180,"w":1.25,"x":4.295,"z":6.146},
+  {"color":"#3A5C3C","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo verde do box (parede da porta)","quadrado":true,"rot":90,"w":0.75,"x":3.674,"z":5.775},
+  {"color":"#3A5C3C","d":0.08,"elev":1.2,"h":0.3,"kind":"showerniche","name":"Nicho do box","rot":180,"w":0.4,"x":4.3,"z":6.1},
+  {"color":"#C9A35A","d":0.03,"elev":1.15,"h":0.8,"kind":"bigmirror","name":"Espelho arco com moldura dourada","rot":-90,"w":0.5,"x":4.905,"z":4.41},
+  {"art":20,"color":"#E8A05C","d":0.03,"elev":1.3,"frame":"#B5713E","h":0.45,"kind":"picture","mat":true,"name":"Quadro do banheiro","rot":-90,"w":0.32,"x":4.905,"z":5.08},
+  {"color":"#9C2F2B","d":1,"elev":0,"h":0.008,"kind":"rug","name":"Passadeira persa do banheiro","persa":true,"rot":0,"w":0.55,"x":4.03,"z":4.7}
 ];
 
 /* =========================================================
@@ -713,6 +717,21 @@ TEX.zellige=(function(){ const S=512, R=prng(606), c=makeCanvas(S,S), g=c.getCon
     grh.addColorStop(0,`rgb(${hv+60},${hv+60},${hv+60})`); grh.addColorStop(1,`rgb(${hv-20},${hv-20},${hv-20})`); hg.fillStyle=grh; hg.fillRect(x,y,w,h);
     for(let k=0;k<25;k++){ const q=hv+Math.floor((R()-0.5)*50); hg.fillStyle=`rgb(${q},${q},${q})`; hg.beginPath(); hg.ellipse(x+R()*w,y+R()*h,3+R()*10,2+R()*8,R()*3,0,6.3); hg.fill(); } }
   return {map:tex(c,true), normal:normalFrom(hc,3.0)}; })();
+TEX.zelSq=(function(){ const S=512, R=prng(616), c=makeCanvas(S,S), g=c.getContext('2d'), hc=makeCanvas(S,S), hg=hc.getContext('2d');
+  g.fillStyle='#D9D3C8'; g.fillRect(0,0,S,S); hg.fillStyle='#202020'; hg.fillRect(0,0,S,S);
+  const cols=6, rows=6, tw=S/cols, th=S/rows, gap=3;
+  for(let r=0;r<rows;r++) for(let i=0;i<cols;i++){ const x=i*tw+gap/2, y=r*th+gap/2, w=tw-gap, h=th-gap;
+    const v=232+Math.floor(R()*14), wtone=Math.floor(R()*6); g.fillStyle=`rgb(${v},${v-2-wtone},${v-8-wtone})`; g.fillRect(x,y,w,h);
+    for(let k=0;k<6;k++){ const gr=g.createRadialGradient(x+R()*w,y+R()*h,1,x+R()*w,y+R()*h,10+R()*30); gr.addColorStop(0,`rgba(${R()>0.5?255:190},${R()>0.5?250:180},${R()>0.5?240:165},${0.12+R()*0.12})`); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(x,y,w,h); }
+    const hv=120+Math.floor(R()*60), grh=hg.createRadialGradient(x+w*(0.3+R()*0.4),y+h*(0.3+R()*0.4),2,x+w/2,y+h/2,Math.max(w,h)*0.75);
+    grh.addColorStop(0,`rgb(${hv+60},${hv+60},${hv+60})`); grh.addColorStop(1,`rgb(${hv-20},${hv-20},${hv-20})`); hg.fillStyle=grh; hg.fillRect(x,y,w,h);
+    for(let k=0;k<25;k++){ const q=hv+Math.floor((R()-0.5)*50); hg.fillStyle=`rgb(${q},${q},${q})`; hg.beginPath(); hg.ellipse(x+R()*w,y+R()*h,3+R()*10,2+R()*8,R()*3,0,6.3); hg.fill(); } }
+  return {map:tex(c,true), normal:normalFrom(hc,3.0)}; })();
+TEX.hex=(function(){ const W=512, r=16, hw=Math.sqrt(3)*r, cols=Math.round(W/hw), Hh=Math.round(cols*hw/ (1.5*r) /2)*2*1.5*r, R=prng(818);
+  const c=makeCanvas(W,Math.round(Hh)), g=c.getContext('2d'); g.fillStyle='#BDB8AE'; g.fillRect(0,0,W,Hh); const sx=W/(cols*hw);
+  for(let row=-1; row*1.5*r<Hh+r; row++) for(let col=-1; col<=cols; col++){ const cx=(col*hw+(row%2?hw/2:0))*sx, cy=row*1.5*r; const v=238+Math.floor(R()*12);
+    g.fillStyle=`rgb(${v},${v-1},${v-4})`; g.beginPath(); for(let k=0;k<6;k++){ const an=Math.PI/6+k*Math.PI/3; const px=cx+Math.cos(an)*(r-1.3)*sx, py=cy+Math.sin(an)*(r-1.3); k?g.lineTo(px,py):g.moveTo(px,py);} g.closePath(); g.fill(); }
+  const t=tex(c,true); t.userData={u:0.42, v:0.42*Hh/W}; return t; })();
 TEX.checker=(function(){ const S=512, R=prng(707), c=makeCanvas(S,S), g=c.getContext('2d'); g.fillStyle='#CFC6B8'; g.fillRect(0,0,S,S); const t=S/2;
   for(let i=0;i<2;i++) for(let j=0;j<2;j++){ const terr=(i+j)%2===0; const base=terr?[170,92,66]:[232,222,204];
     g.fillStyle=`rgb(${base[0]},${base[1]},${base[2]})`; g.fillRect(i*t+2,j*t+2,t-4,t-4);
@@ -804,9 +823,9 @@ OPENINGS.forEach(o=>{
 // guarda-corpo da varanda
 (function(){
   const g=new THREE.Group();
-  const gl=boxMesh(2.16,1.0,0.012,glassMat,1.32,0.55,-0.88); gl.castShadow=false; g.add(gl);
-  g.add(boxMesh(2.16,0.05,0.05,frameMat,1.32,1.08,-0.88));
-  g.add(boxMesh(2.16,0.05,0.05,frameMat,1.32,0.04,-0.88));
+  const gl=boxMesh(2.36,1.0,0.012,glassMat,1.22,0.55,-0.88); gl.castShadow=false; g.add(gl);
+  g.add(boxMesh(2.36,0.05,0.05,frameMat,1.22,1.08,-0.88));
+  g.add(boxMesh(2.36,0.05,0.05,frameMat,1.22,0.04,-0.88));
   archGroup.add(g); openingMeshes.push(g);
 })();
 // pisos
@@ -836,7 +855,7 @@ function applyFloors(){
 const slabMat=new THREE.MeshStandardMaterial({color:'#9AA0A4',roughness:1});
 const ceilMat=new THREE.MeshStandardMaterial({color:'#F6F5F2',roughness:0.95});
 const ceiling=new THREE.Group(); ceiling.visible=false; scene.add(ceiling);
-[[-0.15,-0.90,2.52,6.10],[2.52,0.73,5.07,6.10]].forEach(([x1,z1,x2,z2])=>{
+[[-0.15,-0.90,2.52,6.30],[2.52,0.73,5.07,6.30]].forEach(([x1,z1,x2,z2])=>{
   const sl=new THREE.Mesh(new THREE.PlaneGeometry(x2-x1,z2-z1),slabMat); sl.rotation.x=-Math.PI/2; sl.position.set((x1+x2)/2,-0.004,(z1+z2)/2); sl.receiveShadow=true; archGroup.add(sl);
   const ce=boxMesh(x2-x1,0.12,z2-z1,ceilMat,(x1+x2)/2,H+0.06,(z1+z2)/2); ceiling.add(ce);
 });
@@ -947,7 +966,12 @@ const BUILD = {
     const lampY=it.h; lathePot(g,0.07,0.16,M('#D9D3C8',0.5),0,lampY,0); cy(g,0.008,0.008,0.12,metalMat,0,lampY+0.22,0);
     cy(g,0.075,0.11,0.14,M('#F3EADA',0.9,0,'emit'),0,lampY+0.34,0,32); },
   cabinet(g,it){ cabinetBody(g,Object.assign({},it,{h:it.h-0.03}),bodyMat(it.color),true); bx(g,it.w,0.03,it.d+0.01,M(it.color2||'#3A3C3E',0.35,0.05),0,it.h-0.015,0.005); },
-  wallcab(g,it){ cabinetBody(g,it,bodyMat(it.color),false); },
+  wallcab(g,it){ const {w,d,h}=it, m=bodyMat(it.color);
+    if(it.nicho){ const t=0.018; bx(g,t,h,d,m,-w/2+t/2,h/2,0); bx(g,t,h,d,m,w/2-t/2,h/2,0); bx(g,w,t,d,m,0,t/2,0); bx(g,w,t,d,m,0,h-t/2,0); bx(g,w,h,0.01,m,0,h/2,-d/2+0.005); }
+    else cabinetBody(g,it,m,false);
+    if(it.led!==false){ const le=bx(g,w-0.04,0.005,0.012,M('#FFF1DC',0.5,0,'emit2'),0,-0.003,d/2-0.04); le.castShadow=false; } },
+  broomcab(g,it){ const {w,d,h}=it, m=bodyMat(it.color||'#B07D4F'); cabinetBody(g,it,m,true,true);
+    const lv=bx(g,w-0.08,0.008,0.004,M('#2A2522',0.6),0,0.2,d/2+0.003); },
   wardrobe(g,it){ cabinetBody(g,it,bodyMat(it.color),true,true); },
   rack(g,it){ const m=M(it.color,0.55,0,'wood'); bx(g,it.w,it.h-0.12,it.d,m,0,0.12+(it.h-0.12)/2,0); legs4(g,it.w,it.d,0.12,0.015,legMat,0.06);
     const n=3; for(let i=1;i<n;i++) bx(g,0.004,it.h-0.16,0.004,darkMat,-it.w/2+it.w*i/n,0.14+(it.h-0.16)/2,it.d/2+0.001); },
@@ -1299,18 +1323,20 @@ const BUILD = {
     const sm=new THREE.LineBasicMaterial({color:0xE2E2DE}); const pts=[]; for(let i=0;i<6;i++){ const xb=(-0.026+i*0.0104)*sx, xn=-0.021+i*0.0084; pts.push(new THREE.Vector3(xb,0.075*sy,fz+0.016),new THREE.Vector3(xn,hy+0.002,dd/2+0.011)); pts.push(new THREE.Vector3(xn,hy+0.002,dd/2+0.011),new THREE.Vector3(-0.03,hy+0.03+(5-i)*0.024,dd/2+0.002)); }
     g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),sm));
     bx(g,0.06,0.03,0.05,M('#1E1F21',0.5,0.3),0,hy+0.01,-dd/2-0.02); },
-  walltile(g,it){ const t=TEX.zellige.map.clone(), n=TEX.zellige.normal.clone(); t.needsUpdate=n.needsUpdate=true; t.repeat.set(it.w/ZEL_U,it.h/ZEL_V); n.repeat.copy(t.repeat);
+  walltile(g,it){ const Z=it.quadrado?TEX.zelSq:TEX.zellige; const t=Z.map.clone(), n=Z.normal.clone(); t.needsUpdate=n.needsUpdate=true; t.repeat.set(it.w/ZEL_U,it.h/ZEL_V); n.repeat.copy(t.repeat);
     const m=new THREE.MeshStandardMaterial({map:t,normalMap:n,normalScale:new THREE.Vector2(0.9,0.9),color:it.color||'#FFFFFF',roughness:0.12,metalness:0.02,envMapIntensity:0.9});
     const p=bx(g,it.w,it.h,Math.max(0.008,it.d),m,0,it.h/2,0); p.castShadow=false; },
-  tilefloor(g,it){ const t=TEX.checker.clone(); t.needsUpdate=true; t.repeat.set(it.w/(it.tile||0.4),it.d/(it.tile||0.4));
+  tilefloor(g,it){ const t=(it.hex?TEX.hex:TEX.checker).clone(); t.needsUpdate=true; if(it.hex) t.repeat.set(it.w/TEX.hex.userData.u,it.d/TEX.hex.userData.v); else t.repeat.set(it.w/(it.tile||0.4),it.d/(it.tile||0.4));
     const p=bx(g,it.w,0.004,it.d,new THREE.MeshStandardMaterial({map:t,roughness:0.45,envMapIntensity:0.6}),0,0.002,0); p.castShadow=false; },
   vanity(g,it){ const {w,d,h}=it, wood=M(it.color||'#9C6A3E',0.45,0,'wood'), top=M(it.color2||'#F1EEE8',0.25), fl=0.32, ch=h-0.02-fl;
     rbx(g,w,ch,d,wood,0,fl+ch/2,0,0.006);
-    [0.5,0].forEach((k,i)=>{ const dh=ch/2-0.008; rbx(g,w-0.01,dh,0.018,wood,0,fl+0.004+dh/2+k*ch,d/2+0.009,0.003); bx(g,w-0.08,0.006,0.004,M('#3A2A1C',0.6),0,fl+0.004+dh-0.02+k*ch,d/2+0.019); });
+    if(it.ripado){ const n=Math.round(w/0.03); for(let i=0;i<n;i++) rbx(g,w/n-0.004,ch-0.01,0.02,wood,-w/2+w*(i+0.5)/n,fl+ch/2,d/2+0.01,0.008); bx(g,w-0.02,0.003,0.004,M('#3A2A1C',0.6),0,fl+ch/2,d/2+0.021); }
+    else [0.5,0].forEach((k,i)=>{ const dh=ch/2-0.008; rbx(g,w-0.01,dh,0.018,wood,0,fl+0.004+dh/2+k*ch,d/2+0.009,0.003); bx(g,w-0.08,0.006,0.004,M('#3A2A1C',0.6),0,fl+0.004+dh-0.02+k*ch,d/2+0.019); });
     rbx(g,w+0.01,0.02,d+0.01,top,0,h-0.01,0.005,0.005);
     const pts=[[0,0],[0.08,0],[0.17,0.03],[0.19,0.1],[0.19,0.12],[0.175,0.12],[0.165,0.04],[0,0.02]].map(([a,b])=>new THREE.Vector2(a*(w/0.6),b));
-    add(g,new THREE.Mesh(new THREE.LatheGeometry(pts,48),M('#FAFAF8',0.12))).position.set(-w*0.12,h,0.02);
-    const ch2=M('#D9DDE0',0.15,0.95); cy(g,0.016,0.02,0.3,ch2,w*0.22,h+0.15,-d/2+0.08,14); const a=cy(g,0.01,0.01,0.16,ch2,w*0.22-0.07,h+0.29,-d/2+0.08,12); a.rotation.z=Math.PI/2; cy(g,0.005,0.005,0.07,ch2,w*0.22+0.03,h+0.26,-d/2+0.08,8).rotation.z=Math.PI/2;
+    if(it.cubaRet){ const bw=Math.min(0.46,w*0.75), bd=0.32, bh=0.12, cm=M('#FAFAF8',0.12), cx=-w*0.05; rbx(g,bw,0.012,bd,cm,cx,h+0.006,0.02,0.004); [[-1],[1]].forEach(([s2])=>{ rbx(g,0.015,bh,bd,cm,cx+s2*(bw/2-0.0075),h+bh/2,0.02,0.006); rbx(g,bw,bh,0.015,cm,cx,h+bh/2,0.02+s2*(bd/2-0.0075),0.006); }); }
+    else add(g,new THREE.Mesh(new THREE.LatheGeometry(pts,48),M('#FAFAF8',0.12))).position.set(-w*0.12,h,0.02);
+    const ch2=it.latao?M('#C9A35A',0.22,0.9):M('#D9DDE0',0.15,0.95); cy(g,0.016,0.02,0.3,ch2,w*0.22,h+0.15,-d/2+0.08,14); const a=cy(g,0.01,0.01,0.16,ch2,w*0.22-0.07,h+0.29,-d/2+0.08,12); a.rotation.z=Math.PI/2; cy(g,0.005,0.005,0.07,ch2,w*0.22+0.03,h+0.26,-d/2+0.08,8).rotation.z=Math.PI/2;
     cy(g,0.025,0.028,0.15,M('#5A2E1A',0.1,0.1,'glass'),w*0.38,h+0.075,0.05,16); cy(g,0.008,0.008,0.04,darkMat,w*0.38,h+0.17,0.05,8); },
   sconce(g,it){ const {w}=it, on=lightsOn&&mode!=='2d'; cy(g,0.03,0.03,0.02,M('#C9A35A',0.3,0.8),0,w/2,-0.05,16).rotation.x=Math.PI/2;
     cy(g,0.008,0.008,0.05,M('#C9A35A',0.3,0.8),0,w/2,-0.03,8).rotation.x=Math.PI/2;
@@ -1395,7 +1421,7 @@ const BUILD = {
     // braço articulado duplo
     const bz=-d/2+0.04; cy(g,0.03,0.035,0.02,met,0,0.01,bz,20); cy(g,0.014,0.014,0.42,met,0,0.22,bz,12);
     const sw=it.monW||0.62, shh=sw*0.58;
-    [-1,1].forEach(s=>{ const arm=rbx(g,0.24,0.03,0.035,met,s*0.12,0.38,bz+0.02,0.01); arm.rotation.y=s*0.2;
+    (it.monitores===1?[0]:[-1,1]).forEach(s=>{ const arm=rbx(g,s?0.24:0.12,0.03,0.035,met,s*0.12,0.38,bz+0.02,0.01); arm.rotation.y=s*0.2;
       const mon=new THREE.Group(); mon.position.set(s*(sw/2+0.035),0.4,bz+0.09); mon.rotation.y=-s*0.18; g.add(mon);
       rbx(mon,sw,shh,0.03,M('#111214',0.35,0.3),0,0,0,0.006);
       const c=makeCanvas(256,150), x=c.getContext('2d'), gr=x.createLinearGradient(0,0,256,150); gr.addColorStop(0,s<0?'#1D3B5C':'#2C1F4A'); gr.addColorStop(1,s<0?'#3E7CA8':'#7A4E9C'); x.fillStyle=gr; x.fillRect(0,0,256,150);
@@ -1413,20 +1439,39 @@ const BUILD = {
     bx(g,w,t,d,m,0,t/2,0); bx(g,w,t,d,m,0,h-t/2,0); bx(g,t,h,d,m,-w/2+t/2,h/2,0); bx(g,t,h,d,m,w/2-t/2,h/2,0); bx(g,w,h,0.006,M(shade(it.color||'#C4874D',-0.3),0.6),0,h/2,-d/2+0.003);
     rbx(g,0.07,0.07,0.008,M('#F4F3F0',0.4),0,h*0.62,-d/2+0.008,0.008); [-1,1].forEach(s=>cy(g,0.005,0.005,0.004,darkMat,s*0.012,h*0.62,-d/2+0.013,8).rotation.x=Math.PI/2);
     const ph=new THREE.Group(); ph.position.set(0,t,0.01); ph.rotation.x=-0.18; g.add(ph); rbx(ph,0.07,0.145,0.008,M('#1A1B1D',0.3,0.2),0,0.0725,0,0.006); bx(ph,0.064,0.135,0.002,M('#0B0C0E',0.08,0.2),0,0.0725,0.0045); },
+  cobogo(g,it){ // parede de cobogó: peças de 20 × 20 cm com furo redondo
+    const {w,h,d}=it, m=M(it.color||'#ECE7DE',0.85), b=it.peca||0.20, cols=Math.max(1,Math.round(w/b)), rows=Math.max(1,Math.round(h/b)), bw=w/cols, bh=h/rows;
+    const sh=new THREE.Shape(); sh.moveTo(-bw/2,-bh/2); sh.lineTo(bw/2,-bh/2); sh.lineTo(bw/2,bh/2); sh.lineTo(-bw/2,bh/2); sh.lineTo(-bw/2,-bh/2);
+    const hole=new THREE.Path();
+    if(it.estilo==='quadrado'){ const q=Math.min(bw,bh)*0.36; hole.moveTo(-q,-q); hole.lineTo(-q,q); hole.lineTo(q,q); hole.lineTo(q,-q); hole.lineTo(-q,-q); }
+    else hole.absarc(0,0,Math.min(bw,bh)*0.36,0,Math.PI*2,true);
+    sh.holes.push(hole);
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:0.004,bevelSize:0.004,bevelSegments:2,curveSegments:20}); geo.translate(0,0,-d/2);
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const mm=new THREE.Mesh(geo,m); mm.position.set(-w/2+bw*(c+0.5),bh*(r+0.5),0); mm.castShadow=true; mm.receiveShadow=true; g.add(mm); }
+    if(it.estilo==='quadrado'){ const R=prng(Math.floor((it.x+5)*71+(it.z+5)*13)), q=Math.min(bw,bh)*0.72, used=new Set();
+      // algumas peças fechadas, recuadas, como no desenho de referência
+      for(let k=0;k<Math.round(rows*cols*0.18);k++){ const r=Math.floor(R()*rows), c=Math.floor(R()*cols), key=r+'_'+c; if(used.has(key)) continue; used.add(key);
+        bx(g,q,q,0.02,m,-w/2+bw*(c+0.5),bh*(r+0.5),(R()>0.5?1:-1)*d*0.25); }
+      // vasos com plantas dentro de alguns vãos e samambaias pendentes no alto
+      for(let k=0;k<7;k++){ const r=1+Math.floor(R()*(rows-2)), c=Math.floor(R()*cols), key=r+'_'+c; if(used.has(key)) continue; used.add(key);
+        const x=-w/2+bw*(c+0.5), y=bh*r+(bh-q)/2; lathePot(g,q*0.28,q*0.42,M(R()>0.5?'#F2F0EB':'#B9785A',0.6),x,y,0);
+        if(r>rows*0.55) leafy(g,x,y+q*0.38,0.02,14,0.09,R,{hang:true,drop:0.45,spread:0.05}); else leafy(g,x,y+q*0.38,0,12,0.08,R,{spread:0.04,rise:0.1}); } } },
+  showerniche(g,it){ const {w,h,d}=it, m=M(it.color||'#6E8F6A',0.15,0.02); bx(g,w,0.012,d,M('#F1EEE8',0.25),0,0.006,0); bx(g,w,h,0.006,m,0,h/2,-d/2+0.003); bx(g,0.01,h,d,m,-w/2+0.005,h/2,0); bx(g,0.01,h,d,m,w/2-0.005,h/2,0); bx(g,w,0.01,d,m,0,h-0.005,0);
+    [['#E9E4DA',0.032,0.17],['#C9A35A',0.026,0.13],['#2F3A30',0.03,0.15]].forEach(([c,r,hh],i)=>{ cy(g,r,r,hh,M(c,0.3,i===1?0.5:0),-w/2+0.07+i*0.09,0.012+hh/2,0,16); });
+    lathePot(g,0.04,0.07,M('#B9785A',0.6),w/2-0.07,0.012,0); leafy(g,w/2-0.07,0.075,0,8,0.05,prng(5),{spread:0.03,rise:0.04}); },
   peninsula(g,it){ const {w,d,h}=it, body=bodyMat(it.color,0.55), top=M(it.color2||'#30475E',0.35,0.05);
-    const cabD=Math.min(0.60,d-0.05), over=d-cabD, cz=d/2-cabD/2;
-    bx(g,w-0.05,0.10,cabD-0.06,M('#22262A',0.8),-0.02,0.05,cz-0.02);
-    bx(g,w,h-0.13,cabD,body,0,0.10+(h-0.13)/2,cz);
-    if(it.correr){ // portas de correr: duas folhas sobrepostas em trilhos
-      const dh=h-0.17, dy=0.115+dh/2, fw=w/2+0.02, door=bodyMat(shade(it.color,0.02),0.5);
-      bx(g,w-0.01,0.012,0.03,darkMat,0,0.104,d/2+0.012); bx(g,w-0.01,0.012,0.03,darkMat,0,h-0.042,d/2+0.012);
+    const cabD=Math.min(0.60,d-0.05), over=d-cabD, cz=d/2-cabD/2, b0=it.vassouras?0.006:0.10; // com vassouras: portas rente ao chão, sem rodapé
+    if(!it.vassouras) bx(g,w-0.05,0.10,cabD-0.06,M('#22262A',0.8),-0.02,0.05,cz-0.02);
+    bx(g,w,h-0.03-b0,cabD,body,0,b0+(h-0.03-b0)/2,cz);
+    if(it.correr){ const dh=h-0.07-b0, dy=b0+0.015+dh/2, fw=w/2+0.02, door=bodyMat(shade(it.color,0.02),0.5);
+      bx(g,w-0.01,0.012,0.03,darkMat,0,b0+0.004,d/2+0.012); bx(g,w-0.01,0.012,0.03,darkMat,0,h-0.042,d/2+0.012);
       bx(g,fw,dh,0.018,door,-w/2+fw/2+0.005,dy,d/2+0.009);
       bx(g,fw,dh,0.018,door,w/2-fw/2-0.005,dy,d/2+0.027);
       bx(g,0.012,dh*0.55,0.012,metalMat,-w/2+0.06,dy,d/2+0.024);
       bx(g,0.012,dh*0.55,0.012,metalMat,w/2-0.06,dy,d/2+0.042);
     } else {
-    const n=Math.max(1,Math.round(w/0.45)); for(let i=1;i<n;i++) bx(g,0.004,h-0.16,0.004,darkMat,-w/2+w*i/n,0.10+(h-0.13)/2,d/2+0.001);
-    for(let i=0;i<n;i++) bx(g,0.12,0.012,0.02,metalMat,-w/2+w*(i+0.5)/n,h-0.11,d/2+0.012);
+      const n=Math.max(1,Math.round(w/0.45)); for(let i=1;i<n;i++) bx(g,0.004,h-0.06-b0,0.004,darkMat,-w/2+w*i/n,b0+(h-0.03-b0)/2,d/2+0.001);
+      for(let i=0;i<n;i++) bx(g,0.12,0.012,0.02,metalMat,-w/2+w*(i+0.5)/n,h-0.11,d/2+0.012);
     }
     if(over>0.01) bx(g,0.03,h-0.03,over,body,w/2-0.015,(h-0.03)/2,-d/2+over/2);
     bx(g,w+0.01,0.03,d,top,0.005,h-0.015,0); },
@@ -1540,7 +1585,7 @@ function buildItem(it){
 function disposeGroup(g){ g.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); }
 function placeGroup(g,it){ g.position.set(it.x,it.elev||0,it.z); g.rotation.y=(it.rot||0)*Math.PI/180; if(typeof LIGHT_KINDS!=='undefined'&&LIGHT_KINDS.includes(it.kind)) g.visible=(mode!=='2d'); }
 function wallRemoved(p){ const pa=(p.x2-p.x1)*(p.z2-p.z1); if(pa<=0) return false;
-  return state.items.some(it=>{ if(it.kind!=='glasspartition') return false; const f=footprint(it);
+  return state.items.some(it=>{ if(it.kind!=='glasspartition'&&it.kind!=='cobogo') return false; const f=it.removeWall?{x1:it.removeWall[0],z1:it.removeWall[1],x2:it.removeWall[2],z2:it.removeWall[3]}:footprint(it);
     const ox=Math.min(f.x2,p.x2)-Math.max(f.x1,p.x1), oz=Math.min(f.z2,p.z2)-Math.max(f.z1,p.z1); return ox>0&&oz>0&&ox*oz>0.5*pa; }); }
 function rebuildAll(){
   for(const [id,g] of itemGroups){ if(!state.items.find(i=>i.id===id)){ itemRoot.remove(g); disposeGroup(g); itemGroups.delete(id);} }
@@ -1553,7 +1598,7 @@ function footprint(it){
   const hw=(it.w*c+it.d*s)/2, hd=(it.w*s+it.d*c)/2;
   return {x1:it.x-hw,x2:it.x+hw,z1:it.z-hd,z2:it.z+hd,y0:it.elev||0,y1:(it.elev||0)+it.h};
 }
-const UNDER = {stoolind:['barledge','table','peninsula'],counterdecor:['sink','cabinet','peninsula','cookmodule','laundry','sideboard'],pcsetup:['workdesk','desk','table'],washer:['laundry'],barstool:['peninsula','table','roundtable','desk','cabinet'],chair:['table','roundtable','desk'],stool:['table','roundtable','desk','peninsula'],pendant:['hangrack'],officechair:['desk','table','workdesk'],cooktop:['cabinet','sink'],microwave:[], mirror:['lavatorio'], plant:[]};
+const UNDER = {showerniche:['shower'],stoolind:['barledge','table','peninsula'],counterdecor:['sink','cabinet','peninsula','cookmodule','laundry','sideboard'],pcsetup:['workdesk','desk','table'],washer:['laundry'],barstool:['peninsula','table','roundtable','desk','cabinet'],chair:['table','roundtable','desk'],stool:['table','roundtable','desk','peninsula'],pendant:['hangrack'],officechair:['desk','table','workdesk','pcsetup'],cooktop:['cabinet','sink'],microwave:['wallcab'], mirror:['lavatorio'], plant:[]};
 function conflicts(it){
   const f=footprint(it), out=[]; const eps=0.004;
   if(['rug','brickpanel','walltile','tilefloor','paintpanel'].includes(it.kind)) return out;
@@ -1643,7 +1688,7 @@ function readTheme(){ const cs=getComputedStyle(document.documentElement); theme
    ========================================================= */
 const hintEl=document.getElementById('hint'), joyEl=document.getElementById('joy');
 const isTouch = matchMedia('(pointer:coarse)').matches;
-const walk={x:1.46,z:5.55,yaw:0,pitch:-0.05,keys:{},joy:{x:0,y:0}};
+const walk={x:1.56,z:5.75,yaw:0,pitch:-0.05,keys:{},joy:{x:0,y:0}};
 function setMode(m){
   mode=m; readTheme();
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===m)));
@@ -1767,8 +1812,8 @@ window.addEventListener('keyup',e=>{ walk.keys[e.key.toLowerCase()]=false; });
 
 function walkBlockers(){
   const rs=WALLS.filter(p=>p.y0<1.0&&!wallRemoved(p)).map(p=>({x1:p.x1,z1:p.z1,x2:p.x2,z2:p.z2}));
-  rs.push({x1:0.24,z1:-0.92,x2:2.40,z2:-0.86});
-  state.items.forEach(it=>{ if(['rug','mirror','picture','tv','ac','wallcab','microwave','cooktop','shower','pendant','hangrack','hood','wallshelf','tilepanel','brickpanel','tracklight','plafon','spot','counterdecor','bigmirror','wallmirror','lantern','violao','guitarra','walltile','tilefloor','sconce','ducha','paintpanel','barledge','nichepanel','upholpanel','pcsetup'].includes(it.kind)) return; if((it.elev||0)>1.0) return; rs.push(footprint(it)); });
+  rs.push({x1:0.04,z1:-0.92,x2:2.40,z2:-0.86});
+  state.items.forEach(it=>{ if(['rug','mirror','picture','tv','ac','wallcab','microwave','cooktop','shower','pendant','hangrack','hood','wallshelf','tilepanel','brickpanel','tracklight','plafon','spot','counterdecor','bigmirror','wallmirror','lantern','violao','guitarra','walltile','tilefloor','sconce','ducha','paintpanel','barledge','nichepanel','upholpanel','pcsetup','showerniche'].includes(it.kind)) return; if((it.elev||0)>1.0) return; rs.push(footprint(it)); });
   return rs;
 }
 let blockers=null;
@@ -1809,7 +1854,7 @@ function addFromCatalog(c){
   pushHistory(clone(state));
   let x=1.25,z=1.6;
   if(mode==='2d' && ortho.cx>0.3 && ortho.cx<4.6 && ortho.cz>0 && ortho.cz<5.8){ x=+ortho.cx.toFixed(2); z=+ortho.cz.toFixed(2); }
-  const it={id:uid(),kind:c.kind,name:c.name,w:c.w,d:c.d,h:c.h,elev:c.elev||0,x,z,rot:0,color:c.color}; ['color2','gold','frame','mat','art','round','noframe','couro','inducao','correr','persa','weave','brackets','set','quadrado','estilo','spots','aim','vazio','oculta','lavaloucas','espada','tile','amassado','portas','ripado','folhaGrande','prof','decor'].forEach(k=>{ if(c[k]!==undefined) it[k]=c[k]; });
+  const it={id:uid(),kind:c.kind,name:c.name,w:c.w,d:c.d,h:c.h,elev:c.elev||0,x,z,rot:0,color:c.color}; ['color2','gold','frame','mat','art','round','noframe','couro','inducao','correr','persa','weave','brackets','set','quadrado','estilo','spots','aim','vazio','hex','cubaRet','latao','oculta','lavaloucas','espada','tile','amassado','portas','ripado','folhaGrande','prof','decor','nicho','led','peca','vassouras'].forEach(k=>{ if(c[k]!==undefined) it[k]=c[k]; });
   state.items.push(it); buildItem(it); select(it.id); commit(); setTab('items');
   toast(`${c.name} adicionado. Arraste para posicionar.`);
 }
