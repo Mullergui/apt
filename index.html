@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apartamento Ciata</title>
+<meta name="claude:search" content="Projeto 3D interativo de um apartamento compacto de 32 m², com planta 2D cotada, maquete 3D e passeio em primeira pessoa. Permite arrastar móveis, medir distâncias, trocar acabamentos e simular a luz do dia e da noite. Funciona como um planejador de interiores ou simulador de layout com medidas reais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -143,6 +144,18 @@ input[type=range]{width:100%}
 }
 @media (prefers-reduced-motion:reduce){ #panel,.toast{transition:none} }
 </style>
+<style id="viewonly">
+#app{grid-template-columns:1fr!important}
+#panel,#tMeasure,#tWalls,#tUndo,#status{display:none!important}
+.seg button{padding:9px 14px}
+@media (max-width:760px){
+  .bar{top:max(8px,env(safe-area-inset-top));left:8px;right:8px;justify-content:space-between;flex-wrap:nowrap}
+  .seg{flex:1;justify-content:space-between}.seg button{flex:1;padding:10px 6px;font-size:15px}
+  .tool{padding:10px 12px}.tool span{display:none}
+  .hint{bottom:max(16px,env(safe-area-inset-bottom));font-size:13px}
+  #joy{bottom:max(40px,calc(env(safe-area-inset-bottom) + 30px))}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -155,8 +168,8 @@ input[type=range]{width:100%}
         <p>32 m², projeto em modo de visualização</p>
       </div>
       <div class="seg" role="group" aria-label="Modo de visualização">
-        <button data-mode="2d" aria-pressed="true">Planta</button>
         <button data-mode="3d" aria-pressed="false">3D</button>
+        <button data-mode="2d" aria-pressed="true">Planta</button>
         <button data-mode="walk" aria-pressed="false">Caminhar</button>
       </div>
       <div class="tools">
@@ -355,7 +368,7 @@ const CATALOG = [
 /* Layout atual do projeto de Guilherme (usado quando não há banco de dados ou o projeto está vazio) */
 const PLAN_LAYOUT = [
   {"color":"#3D4A2B","d":0.88,"elev":0,"h":0.65,"kind":"sofastack","name":"Sofá bouclé em camadas","rot":90,"w":1.88,"x":0.46,"z":0.98},
-  {"color":"#D6C6A0","d":1.6,"elev":0,"h":0.01,"kind":"rug","name":"Tapete de algodão cru","rot":0,"w":1.3,"weave":true,"x":1.52,"z":0.86},
+  {"color":"#D6C6A0","d":1.88,"elev":0,"h":0.01,"kind":"rug","name":"Tapete de algodão cru","rot":0,"w":1.3,"weave":true,"x":1.52,"z":0.98},
   {"color":"#141414","d":0.06,"elev":0.95,"h":0.65,"kind":"tv","name":"TV 50\"","rot":-90,"w":1.12,"x":2.365,"z":1},
   {"color":"#BFC3C6","d":0.717,"elev":0,"h":1.705,"kind":"fridge","name":"Geladeira Consul inox","rot":90,"w":0.622,"x":0.41,"z":5.82},
   {"color":"#B07D4F","color2":"#2F4D6B","d":0.55,"elev":0,"fixed":true,"h":0.9,"kind":"sink","lavaloucas":true,"name":"Bancada com pia e lava-louças","rot":90,"w":1.2,"x":0.285,"z":4.899},
@@ -425,10 +438,10 @@ const PLAN_LAYOUT = [
   {"color":"#1C2F44","d":0.4,"elev":1.55,"h":0.7,"kind":"wallcab","name":"Aéreo da cozinha com nicho do micro-ondas","nicho":true,"rot":90,"w":0.57,"x":0.21,"z":4.315},
   {"color":"#1C2F44","d":0.35,"elev":1.55,"h":0.7,"kind":"wallcab","name":"Aéreo da cozinha","rot":90,"w":0.9,"x":0.185,"z":5.055},
   {"color":"#FFFFFF","d":2.1,"elev":0,"h":0.004,"hex":true,"kind":"tilefloor","name":"Piso hexagonal branco do banheiro","rot":0,"w":1.25,"x":4.295,"z":5.1},
-  {"color":"#3A5C3C","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo verde do box (parede da pia)","quadrado":true,"rot":-90,"w":0.75,"x":4.916,"z":5.775},
-  {"color":"#3A5C3C","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo verde do box (parede do fundo)","quadrado":true,"rot":180,"w":1.25,"x":4.295,"z":6.146},
-  {"color":"#3A5C3C","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo verde do box (parede da porta)","quadrado":true,"rot":90,"w":0.75,"x":3.674,"z":5.775},
-  {"color":"#3A5C3C","d":0.08,"elev":1.2,"h":0.3,"kind":"showerniche","name":"Nicho do box","rot":180,"w":0.4,"x":4.3,"z":6.1},
+  {"color":"#38080F","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo bordô do box (parede da pia)","quadrado":true,"rot":-90,"w":0.75,"x":4.916,"z":5.775},
+  {"color":"#38080F","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo bordô do box (parede do fundo)","quadrado":true,"rot":180,"w":1.25,"x":4.295,"z":6.146},
+  {"color":"#38080F","d":0.008,"elev":0,"h":2.5,"kind":"walltile","name":"Azulejo bordô do box (parede da porta)","quadrado":true,"rot":90,"w":0.75,"x":3.674,"z":5.775},
+  {"color":"#38080F","d":0.08,"elev":1.2,"h":0.3,"kind":"showerniche","name":"Nicho do box","rot":180,"w":0.4,"x":4.3,"z":6.1},
   {"color":"#C9A35A","d":0.03,"elev":1.15,"h":0.8,"kind":"bigmirror","name":"Espelho arco com moldura dourada","rot":-90,"w":0.5,"x":4.905,"z":4.41},
   {"art":20,"color":"#E8A05C","d":0.03,"elev":1.3,"frame":"#B5713E","h":0.45,"kind":"picture","mat":true,"name":"Quadro do banheiro","rot":-90,"w":0.32,"x":4.905,"z":5.08},
   {"color":"#9C2F2B","d":1,"elev":0,"h":0.008,"kind":"rug","name":"Passadeira persa do banheiro","persa":true,"rot":0,"w":0.55,"x":4.03,"z":4.7}
@@ -437,7 +450,7 @@ const PLAN_LAYOUT = [
 /* =========================================================
    3. Estado
    ========================================================= */
-let state = {items:[], piso:'espinha', hora:10};
+let state = {items:[], piso:'tabua', hora:10};
 let selectedId = null;
 let mode = '2d';
 let wallsLow = true;
@@ -544,6 +557,7 @@ function tex(c, srgb){ const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE
 const PISOS = {
   carvalho:{label:'Vinílico carvalho', tones:['#B48A5C','#A97F51','#BC9566','#A47A4C','#B08657']},
   cinza:{label:'Vinílico cinza nórdico', tones:['#A9A49B','#9E998F','#B3AEA5','#A39E95','#ADA89E']},
+  tabua:{label:'Vinílico tábua corrida mel escuro', tones:['#8E5528','#985D2E','#834D24','#91592C','#9E6333','#7C4720','#93582A']},
   espinha:{label:'Vinílico espinha de peixe mel escuro', herring:true, tones:['#8E5528','#985D2E','#834D24','#91592C','#9E6333','#7C4720','#93582A']},
   porcelanato:{label:'Porcelanato claro', tile:true}
 };
@@ -1324,7 +1338,7 @@ const BUILD = {
     g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),sm));
     bx(g,0.06,0.03,0.05,M('#1E1F21',0.5,0.3),0,hy+0.01,-dd/2-0.02); },
   walltile(g,it){ const Z=it.quadrado?TEX.zelSq:TEX.zellige; const t=Z.map.clone(), n=Z.normal.clone(); t.needsUpdate=n.needsUpdate=true; t.repeat.set(it.w/ZEL_U,it.h/ZEL_V); n.repeat.copy(t.repeat);
-    const m=new THREE.MeshStandardMaterial({map:t,normalMap:n,normalScale:new THREE.Vector2(0.9,0.9),color:it.color||'#FFFFFF',roughness:0.12,metalness:0.02,envMapIntensity:0.9});
+    const m=new THREE.MeshStandardMaterial({map:t,normalMap:n,normalScale:new THREE.Vector2(0.9,0.9),color:it.color||'#FFFFFF',roughness:it.quadrado?0.22:0.12,metalness:0.02,envMapIntensity:it.quadrado?0.35:0.9});
     const p=bx(g,it.w,it.h,Math.max(0.008,it.d),m,0,it.h/2,0); p.castShadow=false; },
   tilefloor(g,it){ const t=(it.hex?TEX.hex:TEX.checker).clone(); t.needsUpdate=true; if(it.hex) t.repeat.set(it.w/TEX.hex.userData.u,it.d/TEX.hex.userData.v); else t.repeat.set(it.w/(it.tile||0.4),it.d/(it.tile||0.4));
     const p=bx(g,it.w,0.004,it.d,new THREE.MeshStandardMaterial({map:t,roughness:0.45,envMapIntensity:0.6}),0,0.002,0); p.castShadow=false; },
@@ -2006,7 +2020,7 @@ function applyRemote(d){
 function loadLocal(){
   storageMode='local';
   let d=null; try{ d=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
-  if(!d) d={items:PLAN_LAYOUT.map(p=>Object.assign({id:uid(),elev:0},clone(p))),piso:'espinha',hora:10};
+  if(!d) d={items:PLAN_LAYOUT.map(p=>Object.assign({id:uid(),elev:0},clone(p))),piso:'tabua',hora:10};
   loaded=true; applyRemote(d); renderPanel(); setStatus('');
 }
 async function initPersistence(){
@@ -2059,9 +2073,13 @@ applyFloors(); placeSun(); renderPanel(); setMode('2d'); resize();
 camWalk.position.set(walk.x,1.6,walk.z);
 requestAnimationFrame(loop);
 (function viewOnly(){ storageMode="none"; canWrite=false; loaded=true;
-  state={items:PLAN_LAYOUT.map(p=>Object.assign({id:uid(),elev:0},clone(p))), piso:"espinha", hora:10};
-  rebuildAll(); applyFloors(); placeSun(); updateSelBox(); renderPanel(); setStatus(""); setMode(mode);
-  document.getElementById("tUndo").style.display="none"; })();
+  const mob=matchMedia("(max-width:760px)").matches||matchMedia("(pointer:coarse)").matches;
+  if(mob){ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5)); sun.shadow.mapSize.set(1024,1024); }
+  state={items:PLAN_LAYOUT.map(p=>Object.assign({id:uid(),elev:0},clone(p))), piso:"tabua", hora:10};
+  wallsLow=false; lightsOn=true; document.getElementById("tLights").setAttribute("aria-pressed","true");
+  pickItem=function(){return null;}; select=function(){};
+  rebuildAll(); applyFloors(); placeSun(); setStatus(""); setMode("3d");
+})();
 })();
 </script>
 </body>
